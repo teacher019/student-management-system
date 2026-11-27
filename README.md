@@ -1,4 +1,4 @@
-# Student Management System
+﻿# Student Management System
 
 A simple Student Management System built with Python and Django. The
 project provides basic CRUD (Create, Read, Update, Delete) operations to
@@ -83,28 +83,42 @@ http://127.0.0.1:8000/admin/
 ## Project Structure
 
 student-management-system/
+│
 ├── config/
 │   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   ├── asgi.py
 │   └── wsgi.py
+│
 ├── students/
 │   ├── migrations/
+│   │   ├── __init__.py
+│   │   └── 0001_initial.py
+│   │
+│   ├── __init__.py
 │   ├── admin.py
+│   ├── apps.py
 │   ├── models.py
+│   ├── tests.py
 │   ├── urls.py
 │   └── views.py
+│
 ├── templates/
 │   └── students/
 │       ├── base.html
 │       ├── student_list.html
 │       ├── student_form.html
 │       └── student_confirm_delete.html
-├── manage.py
-└── db.sqlite3
+│
+├── .gitignore
+├── README.md
+└── manage.py
+
+```
 
 ## Note
 
 This is a learning project intended for local development. The Django
 development server is not intended for production deployment.
+
