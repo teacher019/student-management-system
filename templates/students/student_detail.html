@@ -1,0 +1,25 @@
+﻿{% extends "students/base.html" %}
+
+{% block title %}Student Details{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Student Details</h1>
+
+    {% if student.profile_picture %}
+        <img class="profile-image" src="{{ student.profile_picture.url }}" alt="{{ student.name }}">
+    {% else %}
+        <p>No profile picture uploaded.</p>
+    {% endif %}
+
+    <h2>{{ student.name|title }}</h2>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Phone:</strong> {{ student.phone_number }}</p>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+
+    <a class="btn btn-secondary" href="{% url 'students:student_update' student.pk %}">Edit</a>
+    <a class="btn btn-danger" href="{% url 'students:student_delete' student.pk %}">Delete</a>
+    <a class="btn" href="{% url 'students:student_list' %}">Back to List</a>
+</div>
+{% endblock %}

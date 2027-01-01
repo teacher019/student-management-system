@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+        nav {
+            background: #173b63;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        nav a { color: white; text-decoration: none; margin-right: 15px; }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000010;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 9px 15px;
+            border: none;
+            border-radius: 5px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 3px;
+        }
+        .btn-danger { background: #c0392b; }
+        .btn-secondary { background: #687786; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #edf2f7; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label { font-weight: bold; }
+        .errorlist { color: #c0392b; }
+        .messages {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .profile-image {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        footer { text-align: center; padding: 25px; color: #777; }
+        @media(max-width: 650px) {
+            table { font-size: 13px; }
+            th, td { padding: 7px; }
+            nav { display: block; }
+            nav div { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>Student Management System</strong>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'students:student_list' %}">Students</a>
+                <a href="{% url 'students:student_create' %}">Add Student</a>
+                <span>{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>Student Management System &copy; 2027</footer>
+</body>
+</html>

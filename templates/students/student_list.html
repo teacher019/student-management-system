@@ -1,0 +1,61 @@
+﻿{% extends "students/base.html" %}
+
+{% block title %}Student List{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Student List</h1>
+    <p>Total students: {{ students|length }}</p>
+
+    <a class="btn" href="{% url 'students:student_create' %}">Add New Student</a>
+
+    {% if students %}
+        <div style="overflow-x:auto; margin-top:20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Age</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name|title }}</td>
+                        <td>{{ student.email|default:"Not provided" }}</td>
+                        <td>{{ student.phone_number }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.department|truncatechars:25 }}</td>
+                        <td>
+                            <a class="btn" href="{% url 'students:student_detail' student.pk %}">View</a>
+                            <a class="btn btn-secondary" href="{% url 'students:student_update' student.pk %}">Edit</a>
+                            <a class="btn btn-danger" href="{% url 'students:student_delete' student.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No students found. Please add your first student.</p>
+    {% endif %}
+</div>
+
+{% if is_paginated %}
+<div class="card">
+    {% if page_obj.has_previous %}
+        <a class="btn" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+    {% if page_obj.has_next %}
+        <a class="btn" href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

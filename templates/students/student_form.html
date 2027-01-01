@@ -1,0 +1,35 @@
+﻿{% extends "students/base.html" %}
+
+{% block title %}{% if object %}Update Student{% else %}Add Student{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{% if object %}Update Student{% else %}Add New Student{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="errorlist">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <button class="btn" type="submit">Save Student</button>
+        <a class="btn btn-secondary" href="{% url 'students:student_list' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}
